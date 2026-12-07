@@ -37,15 +37,22 @@ jobs:
       - name: Install build and test dependencies (Linux)
         if: runner.os == 'Linux'
         run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
           python -m pip install --upgrade pip
           python -m pip install maturin numpy pytest
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Install build and test dependencies (macOS)
         if: runner.os == 'macOS'
         run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            brew install ffmpeg
+          fi
           python -m pip install --upgrade pip
           python -m pip install maturin numpy pytest torch
-      - name: Build extension and run Python API tests
+      - name: Build extension wheel and run Python API tests
         run: |
-          maturin develop --release
+          maturin build --release -i "$(which python)"
+          python -m pip install --force-reinstall target/wheels/solidset-*.whl
           pytest -q tests/test_python_api.py
