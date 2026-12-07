@@ -1,0 +1,21 @@
+[package]
+name = "solidset-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Platform-native storage IO backends (macOS APFS + Linux io_uring/O_DIRECT/fadvise) for SolidSet"
+
+[dependencies]
+libc.workspace = true
+memmap2.workspace = true
+rayon.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+io-uring.workspace = true
+parking_lot.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
