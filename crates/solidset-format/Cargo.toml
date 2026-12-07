@@ -1,0 +1,20 @@
+[package]
+name = "solidset-format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Binary container (.sset) and columnar mmap index (.sidx) specification for SolidSet"
+
+[dependencies]
+blake3.workspace = true
+bytemuck.workspace = true
+hashbrown.workspace = true
+libc.workspace = true
+memmap2.workspace = true
+thiserror.workspace = true
+zstd.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
