@@ -1,0 +1,23 @@
+[package]
+name = "solidset-py"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "PyO3 Python bindings with zero-copy NumPy/PyTorch tensors and SoundEx drop-in loaders"
+
+[lib]
+name = "_solidset"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+crossbeam-channel.workspace = true
+numpy.workspace = true
+pyo3.workspace = true
+rayon.workspace = true
+solidset = { path = "../solidset" }
