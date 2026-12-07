@@ -1,0 +1,24 @@
+[package]
+name = "solidset"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+description = "High-level Rust API for building, inspecting, and training on SolidSet lossless audio/video datasets"
+
+[dependencies]
+blake3.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+solidset-codec = { path = "../solidset-codec" }
+solidset-format = { path = "../solidset-format" }
+solidset-io = { path = "../solidset-io" }
+solidset-pipeline = { path = "../solidset-pipeline" }
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

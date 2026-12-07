@@ -1,0 +1,18 @@
+[package]
+name = "solidset-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "CLI tool for packing, verifying, inspecting, and benchmarking SolidSet datasets"
+
+[[bin]]
+name = "solidset"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+rand.workspace = true
+solidset = { path = "../solidset" }
