@@ -1,0 +1,26 @@
+[package]
+name = "solidset-pipeline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Async lookahead prefetcher, compressed-block cache, and parallel decoding pipeline for SolidSet"
+
+[dependencies]
+blake3.workspace = true
+bytemuck.workspace = true
+crossbeam-channel.workspace = true
+hashbrown.workspace = true
+parking_lot.workspace = true
+rand.workspace = true
+rayon.workspace = true
+serde_json.workspace = true
+solidset-codec = { path = "../solidset-codec" }
+solidset-format = { path = "../solidset-format" }
+solidset-io = { path = "../solidset-io" }
+thiserror.workspace = true
+zstd.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
