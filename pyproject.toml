@@ -1,0 +1,27 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "solidset"
+version = "0.1.0"
+description = "Lossless, training-native solid multimodal dataset format with macOS APFS and Linux io_uring IO engines"
+readme = "README.md"
+license = { text = "Apache-2.0 OR MIT" }
+authors = [{ name = "BackRunner", email = "dev@backrunner.top" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.urls]
+Repository = "https://github.com/backrunner/solidset"
+
+[project.optional-dependencies]
+torch = ["torch>=2.0"]
+
+[tool.maturin]
+manifest-path = "crates/solidset-py/Cargo.toml"
+python-source = "python"
+module-name = "solidset._solidset"
+features = ["pyo3/extension-module"]
