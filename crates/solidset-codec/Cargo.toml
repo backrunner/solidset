@@ -1,0 +1,20 @@
+[package]
+name = "solidset-codec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "100% bit-exact lossless audio and video codec plane for SolidSet"
+
+[dependencies]
+blake3.workspace = true
+bytemuck.workspace = true
+pco.workspace = true
+serde.workspace = true
+solidset-format = { path = "../solidset-format" }
+thiserror.workspace = true
+zstd.workspace = true
+
+[dev-dependencies]
+rand.workspace = true
