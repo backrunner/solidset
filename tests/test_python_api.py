@@ -14,9 +14,11 @@ import torch
 from torch.utils.data import ConcatDataset, Subset, WeightedRandomSampler
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO_ROOT / "python"))
-
-import solidset  # noqa: E402
+try:
+    import solidset
+except ImportError:
+    sys.path.insert(0, str(REPO_ROOT / "python"))
+    import solidset
 
 
 def _write_f32_wav(path: Path, samples: np.ndarray, sample_rate: int = 44100) -> None:
